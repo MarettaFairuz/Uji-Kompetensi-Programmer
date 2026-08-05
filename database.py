@@ -15,6 +15,7 @@ def create_table():
     conn.execute("""
     CREATE TABLE IF NOT EXISTS pegawai(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_pegawai TEXT NOT NULL, 
         nama TEXT NOT NULL,
         jenis_kelamin TEXT NOT NULL,
         umur INTEGER NOT NULL,

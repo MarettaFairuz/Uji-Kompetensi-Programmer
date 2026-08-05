@@ -28,6 +28,7 @@ with tab1:
     st.subheader("Form Tambah Pegawai")
 
     with st.form("form_tambah"):
+        id_pegawai = st.text_input("ID Pgegawai")
 
         nama = st.text_input("Nama")
 
@@ -72,6 +73,7 @@ with tab1:
             else:
 
                 pegawai = Pegawai(
+                    id_pegawai, 
                     nama,
                     jenis_kelamin,
                     umur,
@@ -106,10 +108,14 @@ with tab2:
         df = df.sort_values("id").reset_index(drop=True)
 
         # Simpan id untuk proses edit/hapus
-        df_tampil = df.drop(columns=["id"]).copy()
+        df_tampil = df.copy()
 
-        df_tampil.insert(0, "No", range(1, len(df_tampil) + 1))
+        df_tampil = df_tampil.drop(columns=["id"])
+
+        df_tampil.insert(0,"No", range(1, len(df_tampil) + 1))
+
         df_tampil = df_tampil.rename(columns={
+            "id_pegawai" : "ID Pegawai",
             "nama": "Nama",
             "jenis_kelamin": "Jenis Kelamin",
             "umur": "Umur",
@@ -136,6 +142,10 @@ with tab2:
         pegawai_update = df[df["nama"] == nama_update].iloc[0]
 
         with st.form("form_edit"):
+            edit_id_pegawai = st.text_input(
+                "ID Pegawai", 
+                value=pegawai_update["id_pegawai"]
+            )
 
             edit_nama = st.text_input(
                 "Nama",
@@ -187,6 +197,7 @@ with tab2:
             if st.form_submit_button("💾 Update"):
 
                 data_baru = Pegawai(
+                    edit_id_pegawai, 
                     edit_nama,
                     edit_jk,
                     edit_umur,

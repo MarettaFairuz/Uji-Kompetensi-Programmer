@@ -7,9 +7,10 @@ def tambah_pegawai(pegawai):
 
     conn.execute("""
         INSERT INTO pegawai
-        (nama, jenis_kelamin, umur, pendidikan, jabatan, alamat)
+        (id_pegawai, nama, jenis_kelamin, umur, pendidikan, jabatan, alamat)
         VALUES (?, ?, ?, ?, ?, ?)
     """, (
+        pegawai.id_pegawai, 
         pegawai.nama,
         pegawai.jenis_kelamin,
         pegawai.umur,
@@ -67,6 +68,7 @@ def update_pegawai(id, pegawai):
     cursor.execute("""
         UPDATE pegawai
         SET
+            id_pegawai=?,
             nama=?,
             jenis_kelamin=?,
             umur=?,
@@ -75,6 +77,7 @@ def update_pegawai(id, pegawai):
             alamat=?
         WHERE id=?
     """, (
+        pegawai.id_pegawai, 
         pegawai.nama,
         pegawai.jenis_kelamin,
         pegawai.umur,
